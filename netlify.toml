@@ -1,0 +1,22 @@
+# HelpHub frontend: a Vite + React + TypeScript single-page app in /frontend.
+# The Spring Boot API in /backend is hosted separately and is not built here.
+[build]
+  base = "frontend"
+  # vite.config.ts sets base "/helphub1/" for GitHub Pages; Netlify serves the
+  # site from the domain root, so the asset base is overridden to "/" here.
+  # `npm ci` installs the locked dependencies (including tsc and vite) first,
+  # so the build works even where dependencies aren't installed automatically.
+  command = "npm ci && npm run build -- --base=/"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Public API endpoint baked into the bundle at build time (same value as
+  # frontend/.env.example and the GitHub Pages workflow).
+  VITE_API_URL = "https://helphub1.onrender.com/api"
+
+# Client-side routing (react-router BrowserRouter): serve index.html for app routes.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

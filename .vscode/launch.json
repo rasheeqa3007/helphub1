@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run HelpHub Backend",
+      "request": "launch",
+      "mainClass": "com.helphub.HelpHubApplication",
+      "projectName": "helphub-api",
+      "cwd": "${workspaceFolder}/backend",
+      "envFile": "${workspaceFolder}/backend/.env",
+      "console": "integratedTerminal",
+      "preLaunchTask": "Maven: compile HelpHub backend"
+    }
+  ]
+}

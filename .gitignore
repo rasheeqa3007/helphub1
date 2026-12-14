@@ -4,8 +4,12 @@ frontend/.env
 frontend/.env.local
 backend/target/
 backend/.env
+backend/.env.local
 .idea/
 .vscode/
+!.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
 *.iml
 *.log
 *.tsbuildinfo

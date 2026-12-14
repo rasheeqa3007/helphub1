@@ -40,12 +40,17 @@ jobs:
       - name: Install dependencies
         working-directory: frontend
         run: npm ci
-        
+
       - name: Build frontend
         working-directory: frontend
         env:
           VITE_API_URL: https://helphub1.onrender.com/api
         run: npm run build
+
+      - name: Verify frontend build
+        run: |
+          ls -la frontend/dist
+          test -f frontend/dist/index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

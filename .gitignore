@@ -1,0 +1,11 @@
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+backend/target/
+backend/.env
+.idea/
+.vscode/
+*.iml
+*.log
+*.tsbuildinfo
